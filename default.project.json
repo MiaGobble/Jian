@@ -1,0 +1,16 @@
+{
+  "name": "Jiǎn",
+  "tree": {
+    "$className": "DataModel",
+
+    "ReplicatedStorage": {
+      "TestPlugin": {
+        "$path": "TestPlugin",
+
+        "Packages": {
+          "$path": "Packages"
+        }
+      }
+    }
+  }
+}

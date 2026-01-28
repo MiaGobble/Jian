@@ -1,0 +1,9 @@
+[package]
+name = "miagobble/jian-dev"
+version = "0.1.0"
+registry = "https://github.com/UpliftGames/wally-index"
+realm = "shared"
+private = true
+
+[dependencies]
+Seam = "miagobble/seam@0.4.2"
