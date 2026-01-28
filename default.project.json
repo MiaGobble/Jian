@@ -9,6 +9,10 @@
 
         "Packages": {
           "$path": "Packages"
+        },
+
+        "Jian": {
+          "$path": "Jian"
         }
       }
     }
