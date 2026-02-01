@@ -34,6 +34,10 @@ local function Construct()
     local Background = Scope:New(Jian.Background, {
         Parent = Widget,
     })
+
+    Scope:New(Jian.Text, {
+        Parent = Background,
+    })
 end
 
 Construct()
