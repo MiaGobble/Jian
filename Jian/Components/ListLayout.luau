@@ -16,7 +16,10 @@ end
 
 function ListLayout:Construct(Scope, Properties)
     local UIListLayout = Scope:New("UIListLayout", {
-        Padding = UDim.new(0, 10)
+        Padding = UDim.new(0, 10),
+        VerticalAlignment = Enum.VerticalAlignment.Top,
+        FillDirection = Enum.FillDirection.Vertical,
+        SortOrder = Enum.SortOrder.LayoutOrder,
     })
 
     return Scope:New(UIListLayout, StripProps(Properties, {}))

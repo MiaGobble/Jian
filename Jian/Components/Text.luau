@@ -20,9 +20,9 @@ function Text:Construct(Scope, Properties)
         Size = UDim2.fromScale(1, 0),
         AutomaticSize = Enum.AutomaticSize.Y,
         BackgroundTransparency = 1,
-        FontFace = Font.fromEnum(Enum.Font.BuilderSans),
+        FontFace = Styles.TextFont,
         TextSize = 16,
-        TextColor3 = Color3.fromRGB(255, 255, 255),
+        TextColor3 = Styles.TextColor,
     })
 
     return Scope:New(TextLabel, StripProps(Properties, {}))

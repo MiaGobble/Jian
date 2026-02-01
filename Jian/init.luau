@@ -13,5 +13,8 @@ Jian.Widget = require(Components.Widget)
 Jian.Background = require(Components.Background)
 Jian.Text = require(Components.Text)
 Jian.ListLayout = require(Components.ListLayout)
+Jian.TextButton = require(Components.TextButton)
+Jian.ListSection = require(Components.ListSection)
+Jian.Padding = require(Components.Padding)
 
 return Jian

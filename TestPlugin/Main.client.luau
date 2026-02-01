@@ -39,8 +39,23 @@ local function Construct()
         Parent = Background,
     })
 
-    local Text = Scope:New(Jian.Text, {
+    local Padding = Scope:New(Jian.Padding, {
         Parent = Background,
+    })
+
+    local ListSection = Scope:New(Jian.ListSection, {
+        Text = "Test Section 1",
+        Parent = Background,
+
+        [Seam.Children] = {
+            Scope:New(Jian.Text, {
+                Parent = Background,
+            }),
+
+            Scope:New(Jian.Text, {
+                Parent = Background,
+            })
+        }
     })
 end
 
