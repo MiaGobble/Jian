@@ -21,11 +21,18 @@ function Text:Construct(Scope, Properties)
         AutomaticSize = Enum.AutomaticSize.Y,
         BackgroundTransparency = 1,
         FontFace = Styles.TextFont,
-        TextSize = 16,
-        TextColor3 = Styles.TextColor,
+        TextSize = Styles.TextSize,
+
+        TextColor3 = Scope:Computed(function(Use)
+            if Use(Properties.Active) == false then
+                return Styles.TextColorInactive
+            else
+                return Styles.TextColor
+            end
+        end),
     })
 
-    return Scope:New(TextLabel, StripProps(Properties, {}))
+    return Scope:New(TextLabel, StripProps(Properties, {"Active"}))
 end
 
 AssertStructure(Plugin, Seam)

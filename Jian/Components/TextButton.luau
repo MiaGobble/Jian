@@ -17,16 +17,34 @@ end
 
 function TextButton:Construct(Scope, Properties)
     local Button = Scope:New("TextButton", {
+        Active = Properties.Active,
+        Interactable = Properties.Active,
         Size = UDim2.fromOffset(120, 35),
         BorderSizePixel = 0,
         BackgroundTransparency = 0,
-        Text = "",
+        Text = "Button",
         AutoButtonColor = false,
+        FontFace = Styles.TextFont,
+        TextSize = Styles.TextSize,
+        
+        TextColor3 = Scope:Computed(function(Use)
+            if Use(Properties.Active) == false then
+                return Styles.TextColorInactive
+            else
+                return Styles.TextColor
+            end
+        end),
 
         BackgroundColor3 = Scope:Spring(Scope:Computed(function(Use)
-            if Use(self.State) == "Press" then
+            local CurrentState = Use(self.State)
+
+            if Use(Properties.Active) == false then
+                return Styles.ButtonInactiveColor
+            end
+
+            if CurrentState == "Press" then
                 return Styles.ButtonPressColor
-            elseif Use(self.State) == "Hover" then
+            elseif CurrentState == "Hover" then
                 return Styles.ButtonHoverColor
             else
                 return Styles.ButtonDefaultColor
@@ -50,17 +68,12 @@ function TextButton:Construct(Scope, Properties)
         end,
 
         [Seam.Children] = {
-            Scope:New(Text, {
-                Text = Properties.Text,
-                Size = UDim2.fromScale(1, 1),
-            }),
-
             Scope:New("UICorner", {
                 CornerRadius = UDim.new(0, Styles.CornerRadius)
             }),
 
             Scope:New("UIStroke", {
-                Thickness = 1,
+                Thickness = Styles.StrokeThickness,
                 ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
 
                 Color = Scope:Spring(Scope:Computed(function(Use)
@@ -76,7 +89,7 @@ function TextButton:Construct(Scope, Properties)
         }
     })
 
-    return Scope:New(Button, StripProps(Properties, {"Text"}))
+    return Scope:New(Button, StripProps(Properties, {"Active"}))
 end
 
 AssertStructure(Plugin, Seam)

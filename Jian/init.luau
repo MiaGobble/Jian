@@ -16,5 +16,9 @@ Jian.ListLayout = require(Components.ListLayout)
 Jian.TextButton = require(Components.TextButton)
 Jian.ListSection = require(Components.ListSection)
 Jian.Padding = require(Components.Padding)
+Jian.TextBox = require(Components.TextBox)
+Jian.ImageButton = require(Components.ImageButton)
+Jian.Checkbox = require(Components.Checkbox)
+Jian.ScrollingList = require(Components.ScrollingList)
 
 return Jian

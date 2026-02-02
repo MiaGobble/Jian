@@ -35,28 +35,38 @@ local function Construct()
         Parent = Widget,
     })
 
-    local ListLayout = Scope:New(Jian.ListLayout, {
-        Parent = Background,
-    })
-
-    local Padding = Scope:New(Jian.Padding, {
-        Parent = Background,
-    })
-
-    local ListSection = Scope:New(Jian.ListSection, {
-        Text = "Test Section 1",
-        Parent = Background,
+    local ListSection = Scope:New(Jian.ScrollingList, {
+        Parent = Widget,
 
         [Seam.Children] = {
-            Scope:New(Jian.Text, {
-                Parent = Background,
-            }),
-
-            Scope:New(Jian.Text, {
-                Parent = Background,
-            })
+            Scope:New(Jian.Padding, {}),
         }
     })
+
+    for Index = 1, 5 do -- Multiple sections for testing
+        Scope:New(Jian.ListSection, {
+            Text = "Test Section " .. tostring(Index),
+            Parent = ListSection,
+
+            [Seam.Children] = {
+                Scope:New(Jian.Text, {
+                    Text = "Example Text Label",
+                }),
+
+                Scope:New(Jian.TextBox, {
+                    Title = "Test Input",
+                }),
+
+                Scope:New(Jian.TextButton, {
+                    
+                }),
+
+                Scope:New(Jian.Checkbox, {
+                    Title = "Test Checkbox"
+                }),
+            }
+        })
+    end
 end
 
 Construct()
