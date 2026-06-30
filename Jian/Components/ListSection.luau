@@ -32,9 +32,10 @@ function ListSection:Construct(Scope, Properties)
 
     local Button = Scope:New(TextButton, {
         Text = Properties.Text,
-        Size = UDim2.new(1, 0, 0, 40),
+        Size = UDim2.new(1, 0, 0, 25),
         LayoutOrder = 1,
         Active = Properties.Active,
+        DimFactor = 0.3,
 
         [Seam.OnEvent "Activated"] = function()
             self.IsOpen.Value = not self.IsOpen.Value
@@ -43,7 +44,7 @@ function ListSection:Construct(Scope, Properties)
         [Seam.Children] = {
             Scope:New("ImageLabel", {
                 Image = "rbxassetid://103256317191387",
-                Size = UDim2.fromScale(0.1, 0.6),
+                Size = UDim2.fromScale(0.1, 0.65),
                 BackgroundTransparency = 1,
                 AnchorPoint = Vector2.new(0.5, 0.5),
                 Position = UDim2.fromScale(0.9, 0.5),
@@ -81,7 +82,7 @@ function ListSection:Construct(Scope, Properties)
             if Use(self.IsOpen) then
                 return UDim2.new(1, 0, 0, Button.AbsoluteSize.Y + ChildrenFrame.AbsoluteSize.Y + Layout.Padding.Offset)
             else
-                return UDim2.new(1, 0, 0, Button.AbsoluteSize.Y + Layout.Padding.Offset)
+                return UDim2.new(1, 0, 0, Button.AbsoluteSize.Y)
             end
         end), 30, 1),
 

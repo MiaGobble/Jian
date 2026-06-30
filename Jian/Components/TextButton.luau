@@ -43,11 +43,11 @@ function TextButton:Construct(Scope, Properties)
             end
 
             if CurrentState == "Press" then
-                return Styles.ButtonPressColor
+                return Styles.ButtonPressColor:Lerp(Color3.fromRGB(0, 0, 0), Properties.DimFactor or 0)
             elseif CurrentState == "Hover" then
-                return Styles.ButtonHoverColor
+                return Styles.ButtonHoverColor:Lerp(Color3.fromRGB(0, 0, 0), Properties.DimFactor or 0)
             else
-                return Styles.ButtonDefaultColor
+                return Styles.ButtonDefaultColor:Lerp(Color3.fromRGB(0, 0, 0), Properties.DimFactor or 0)
             end
         end), 30, 1),
 
@@ -89,7 +89,7 @@ function TextButton:Construct(Scope, Properties)
         }
     })
 
-    return Scope:New(Button, StripProps(Properties, {"Active"}))
+    return Scope:New(Button, StripProps(Properties, {"Active", "DimFactor"}))
 end
 
 AssertStructure(Plugin, Seam)
