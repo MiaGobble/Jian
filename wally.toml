@@ -6,4 +6,4 @@ realm = "shared"
 private = true
 
 [dependencies]
-Seam = "miagobble/seam@0.4.2"
+Seam = "miagobble/seam@0.5.6"
