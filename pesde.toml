@@ -1,0 +1,25 @@
+name = "miagobble/jian"
+version = "0.2.0"
+description = "A UI kit for Roblox Studio plugins, made with Seam"
+authors = ["Mia Gobble"]
+repository = "https://github.com/MiaGobble/Jian"
+
+includes = [
+    "pesde.toml",
+    "README.md",
+    "Jian/**/*.luau",
+]
+
+[target]
+environment = "roblox"
+lib = "Jian/init.luau"
+build_files = ["Jian"]
+
+[indices]
+default = "https://github.com/pesde-pkg/index"
+
+[engines]
+pesde = "^0.7.0"
+
+[dev_dependencies]
+Seam = { name = "miagobble/seam", version = "^2.1.0" }

@@ -8,7 +8,7 @@
         "$path": "TestPlugin",
 
         "Packages": {
-          "$path": "Packages"
+          "$path": "roblox_packages"
         },
 
         "Jian": {
