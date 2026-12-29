@@ -2,7 +2,7 @@
 layout: home
 
 hero:
-  name: "简测试插件"
+  name: "Jian 简"
   tagline: "Documentation"
   actions:
     - theme: brand
