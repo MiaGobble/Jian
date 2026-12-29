@@ -211,12 +211,6 @@ local function CreateDot(scope : any, editor : {[string] : any}, dotSize : numbe
                 BackgroundColor3 = color,
                 BorderSizePixel = 0,
                 ZIndex = properties.ZIndex,
-
-                [Seam.Children] = {
-                    scope:New("UICorner", {
-                        CornerRadius = UDim.new(1, 0),
-                    }),
-                },
             }),
         },
     })
@@ -400,10 +394,6 @@ return function(scope : any, properties : {[any] : any}) : Frame
         Active = true,
 
         [Seam.Children] = {
-            scope:New("UICorner", {
-                CornerRadius = UDim.new(0, Styles.CornerRadius),
-            }),
-
             scope:New("UIStroke", {
                 Color = Styles.PanelStrokeColor,
                 Thickness = Styles.StrokeThickness,

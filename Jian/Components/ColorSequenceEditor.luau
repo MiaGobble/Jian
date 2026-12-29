@@ -151,10 +151,6 @@ local function CreateMarker(scope : any, editor : {[string] : any}, index : numb
         end,
 
         [Seam.Children] = {
-            scope:New("UICorner", {
-                CornerRadius = UDim.new(0, 3),
-            }),
-
             scope:New("UIStroke", {
                 ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
 
@@ -196,10 +192,6 @@ return function(scope : any, properties : {[any] : any}) : Frame
         Active = IsActive,
 
         [Seam.Children] = {
-            scope:New("UICorner", {
-                CornerRadius = UDim.new(0, 4),
-            }),
-
             scope:New("UIStroke", {
                 Color = Styles.PanelStrokeColor,
                 Thickness = Styles.StrokeThickness,
@@ -231,10 +223,6 @@ return function(scope : any, properties : {[any] : any}) : Frame
         Active = true,
 
         [Seam.Children] = {
-            scope:New("UICorner", {
-                CornerRadius = UDim.new(0, Styles.CornerRadius),
-            }),
-
             scope:New("UIStroke", {
                 Color = Styles.PanelStrokeColor,
                 Thickness = Styles.StrokeThickness,

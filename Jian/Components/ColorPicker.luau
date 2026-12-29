@@ -38,10 +38,6 @@ local function CreateDragArea(scope : any, isActive : any, onMoved : (alpha : Ve
         Interactable = isActive,
 
         [Seam.Children] = {
-            scope:New("UICorner", {
-                CornerRadius = UDim.new(0, Styles.CornerRadius),
-            }),
-
             scope:New("UIStroke", {
                 Color = Styles.PanelStrokeColor,
                 Thickness = Styles.StrokeThickness,
@@ -103,10 +99,6 @@ return function(scope : any, properties : {[any] : any}) : Frame
                         BorderSizePixel = 0,
 
                         [Seam.Children] = {
-                            scope:New("UICorner", {
-                                CornerRadius = UDim.new(0, Styles.CornerRadius),
-                            }),
-
                             scope:New("UIGradient", {
                                 Transparency = NumberSequence.new(0, 1),
                                 Rotation = 90,
@@ -126,10 +118,6 @@ return function(scope : any, properties : {[any] : any}) : Frame
                         end),
 
                         [Seam.Children] = {
-                            scope:New("UICorner", {
-                                CornerRadius = UDim.new(1, 0),
-                            }),
-
                             scope:New("UIStroke", {
                                 Color = Color3.new(0, 0, 0),
                                 Thickness = Styles.StrokeThickness,

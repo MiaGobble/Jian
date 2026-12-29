@@ -57,10 +57,6 @@ return function(scope : any, properties : {[any] : any}) : TextButton
         end,
 
         [Seam.Children] = {
-            scope:New("UICorner", {
-                CornerRadius = UDim.new(0, Styles.CornerRadius),
-            }),
-
             scope:New("UIStroke", {
                 Thickness = Styles.StrokeThickness,
                 ApplyStrokeMode = Enum.ApplyStrokeMode.Border,

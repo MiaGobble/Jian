@@ -60,7 +60,7 @@ local function CreateMenu(scope : any, host : any, menu : {[string] : any})
         CanvasSize = UDim2.fromScale(0, 0),
         ScrollingDirection = Enum.ScrollingDirection.Y,
         ScrollBarThickness = 5,
-        ScrollBarImageColor3 = Color3.fromRGB(99, 99, 99),
+        ScrollBarImageColor3 = Styles.ScrollBarColor,
         VerticalScrollBarInset = Enum.ScrollBarInset.ScrollBar,
         BackgroundColor3 = Styles.TextBoxDefaultColor,
         BorderSizePixel = 0,
@@ -75,10 +75,6 @@ local function CreateMenu(scope : any, host : any, menu : {[string] : any})
         end),
 
         [Seam.Children] = {
-            scope:New("UICorner", {
-                CornerRadius = UDim.new(0, Styles.CornerRadius),
-            }),
-
             scope:New("UIStroke", {
                 Color = Styles.StrokeHoverColor,
                 Thickness = Styles.StrokeThickness,

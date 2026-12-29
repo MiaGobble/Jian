@@ -4,7 +4,7 @@ local Seam = require(TestPlugin.Packages.Seam)
 local Readout = require(TestPlugin.Readout)
 
 return function(scope : any, isActive : any) : {any}
-    local Value = scope:Value(Color3.fromRGB(13, 153, 255))
+    local Value = scope:Value(Color3.fromRGB(0, 89, 255))
 
     return {
         scope:ColorPicker({
