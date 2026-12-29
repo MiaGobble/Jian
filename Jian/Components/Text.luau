@@ -1,21 +1,18 @@
-local Text = {}
-
 -- Services
 local Plugin = script:FindFirstAncestorOfClass("Plugin")
 
 -- Imports
 local Modules = script.Parent.Parent.Modules
-local StripProps = require(Modules.StripProps)
 local Styles = require(Modules.Styles)
 local AssertStructure = require(Modules.AssertStructure)
 local Seam = if Plugin and Plugin:FindFirstChild("Seam", true) then require(Plugin:FindFirstChild("Seam", true)) else nil
 
-function Text:Init(Scope, Properties)
-    
-end
+AssertStructure(Plugin, Seam)
 
-function Text:Construct(Scope, Properties)
-    local TextLabel = Scope:New("TextLabel", {
+return function(scope : any, properties : {[any] : any}) : TextLabel
+    local IsActive = if properties.Active == nil then true else properties.Active
+
+    local TextLabel = scope:New("TextLabel", {
         Text = "Label",
         Size = UDim2.fromScale(1, 0),
         AutomaticSize = Enum.AutomaticSize.Y,
@@ -23,18 +20,11 @@ function Text:Construct(Scope, Properties)
         FontFace = Styles.TextFont,
         TextSize = Styles.TextSize,
 
-        TextColor3 = Scope:Computed(function(Use)
-            if Use(Properties.Active) == false then
-                return Styles.TextColorInactive
-            else
-                return Styles.TextColor
-            end
-        end),
+        TextColor3 = scope:Match(IsActive, {
+            [true] = Styles.TextColor,
+            [false] = Styles.TextColorInactive,
+        }),
     })
 
-    return Scope:New(TextLabel, StripProps(Properties, {"Active"}))
+    return Seam.New(TextLabel, Seam.Strip(properties, {"Active"}))
 end
-
-AssertStructure(Plugin, Seam)
-
-return Seam.Component(Text)

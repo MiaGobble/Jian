@@ -1,37 +1,21 @@
-local ToolbarButton = {}
-
 -- Services
 local Plugin = script:FindFirstAncestorOfClass("Plugin")
 
 -- Imports
 local Modules = script.Parent.Parent.Modules
-local StripProps = require(Modules.StripProps)
-local Styles = require(Modules.Styles)
 local AssertStructure = require(Modules.AssertStructure)
 local Seam = if Plugin and Plugin:FindFirstChild("Seam", true) then require(Plugin:FindFirstChild("Seam", true)) else nil
 
-function ToolbarButton:Init(Scope, Properties)
-
-end
-
-function ToolbarButton:Construct(Scope, Properties)
-    local Button : PluginToolbarButton = Properties.Toolbar:CreateButton(Properties.Name, Properties.ToolTip, Properties.Image)
-
-    if Properties.Active ~= nil then
-        if Seam.IsState(Properties.Active) then
-            Button:SetActive(Properties.Active.Value)
-
-            Seam.OnChanged(Properties.Active, function()
-                Button:SetActive(Properties.Active.Value)
-            end)
-        else
-            Button:SetActive(Properties.Active)
-        end
-    end
-
-    return Scope:New(Button, StripProps(Properties, {"Toolbar", "Name", "ToolTip", "Image", "Active"}))
-end
-
 AssertStructure(Plugin, Seam)
 
-return Seam.Component(ToolbarButton)
+return function(scope : any, properties : {[any] : any}) : PluginToolbarButton
+    local Button : PluginToolbarButton = properties.Toolbar:CreateButton(properties.Name, properties.ToolTip, properties.Image)
+
+    if properties.Active ~= nil then
+        scope:Effect(function(use)
+            Button:SetActive(use(properties.Active))
+        end)
+    end
+
+    return scope:New(Button, Seam.Strip(properties, {"Toolbar", "Name", "ToolTip", "Image", "Active"}))
+end

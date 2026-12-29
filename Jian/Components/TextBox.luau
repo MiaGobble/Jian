@@ -1,97 +1,80 @@
-local TextBox = {}
-
 -- Services
 local Plugin = script:FindFirstAncestorOfClass("Plugin")
 
 -- Imports
 local Modules = script.Parent.Parent.Modules
-local StripProps = require(Modules.StripProps)
 local Styles = require(Modules.Styles)
 local AssertStructure = require(Modules.AssertStructure)
 local Seam = if Plugin and Plugin:FindFirstChild("Seam", true) then require(Plugin:FindFirstChild("Seam", true)) else nil
 local Text = require(script.Parent.Text)
 
-function TextBox:Init(Scope, Properties)
-    self.State = Scope:Value("Idle")
-end
+AssertStructure(Plugin, Seam)
 
-function TextBox:Construct(Scope, Properties)
-    local Input = Scope:New("TextBox", {
-        Active = Properties.Active,
-        Interactable = Properties.Active,
+return function(scope : any, properties : {[any] : any}) : TextBox
+    local IsActive = if properties.Active == nil then true else properties.Active
+    local IsFocused = scope:Value(false)
+
+    local Input = scope:New("TextBox", {
+        Active = IsActive,
+        Interactable = IsActive,
         Size = UDim2.fromOffset(120, 35),
         BorderSizePixel = 0,
         BackgroundTransparency = 0,
         FontFace = Styles.TextFont,
         TextSize = Styles.TextSize,
         Text = "",
-        PlaceholderText = "Type here...", 
+        PlaceholderText = "Type here...",
 
-        TextColor3 = Scope:Computed(function(Use)
-            if Use(Properties.Active) == false then
-                return Styles.TextColorInactive
-            else
-                return Styles.TextColor
-            end
-        end),
+        TextColor3 = scope:Match(IsActive, {
+            [true] = Styles.TextColor,
+            [false] = Styles.TextColorInactive,
+        }),
 
-        BackgroundColor3 = Scope:Spring(Scope:Computed(function(Use)
-            local CurrentState = Use(self.State)
+        BackgroundColor3 = scope:Spring(scope:Match(IsActive, {
+            [false] = Styles.TextBoxInactiveColor,
 
-            if Use(Properties.Active) == false then
-                return Styles.TextBoxInactiveColor
-            end
-
-            if CurrentState == "Focused" then
-                return Styles.TextBoxFocusedColor
-            else
-                return Styles.TextBoxDefaultColor
-            end
-        end), 30, 1),
+            [true] = scope:Match(IsFocused, {
+                [true] = Styles.TextBoxFocusedColor,
+                [false] = Styles.TextBoxDefaultColor,
+            }),
+        }), 30, 1),
 
         [Seam.OnEvent "Focused"] = function()
-            self.State.Value = "Focused"
+            IsFocused:Set(true)
         end,
 
         [Seam.OnEvent "FocusLost"] = function()
-            self.State.Value = "Idle"
+            IsFocused:Set(false)
         end,
 
         [Seam.Children] = {
-            Scope:New("UICorner", {
-                CornerRadius = UDim.new(0, Styles.CornerRadius)
+            scope:New("UICorner", {
+                CornerRadius = UDim.new(0, Styles.CornerRadius),
             }),
 
-            Scope:New("UIStroke", {
+            scope:New("UIStroke", {
                 Thickness = Styles.StrokeThickness,
                 ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
 
-                Color = Scope:Spring(Scope:Computed(function(Use)
-                    if Use(self.State) == "Focused" then
-                        return Styles.StrokePressColor
-                    else
-                        return Styles.StrokeDefaultColor
-                    end
-                end), 30, 1),
-            })
-        }
+                Color = scope:Spring(scope:Match(IsFocused, {
+                    [true] = Styles.StrokePressColor,
+                    [false] = Styles.StrokeDefaultColor,
+                }), 30, 1),
+            }),
+        },
     })
 
-    if Properties.Title then
-        local Title = Scope:New(Text, {
+    if properties.Title then
+        Text(scope, {
             Size = UDim2.fromScale(1, 0) + UDim2.fromOffset(0, 12),
             Position = UDim2.fromOffset(0, -2),
             AnchorPoint = Vector2.new(0, 1),
             TextSize = Styles.TextBoxTitleTextSize,
             TextXAlignment = Enum.TextXAlignment.Left,
-            Text = Properties.Title,
+            Text = properties.Title,
             Parent = Input,
         })
     end
 
-    return Scope:New(Input, StripProps(Properties, {"Title", "Active"}))
+    return Seam.New(Input, Seam.Strip(properties, {"Title", "Active"}))
 end
-
-AssertStructure(Plugin, Seam)
-
-return Seam.Component(TextBox)

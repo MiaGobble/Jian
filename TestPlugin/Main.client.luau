@@ -1,10 +1,10 @@
 -- Imports
 local Seam = require(script.Parent.Packages.Seam)
 local Jian = require(script.Parent.Jian)
-local Scope = Seam.Scope(Seam)
+local Scope = Seam.Scope(Seam):InnerScope(Jian)
 
 -- Variables
-local Widget : DockWidgetPluginGui = Scope:New(Jian.Widget, {
+local Widget : DockWidgetPluginGui = Scope:Widget({
     InitialDockState = Enum.InitialDockState.Float,
     InitialEnabled = false,
     OverridePreviousState = false,
@@ -16,8 +16,8 @@ local Widget : DockWidgetPluginGui = Scope:New(Jian.Widget, {
     WidgetName = "Jian Test",
 })
 
-local ToggleButton : PluginToolbarButton = Scope:New(Jian.ToolbarButton, {
-    Toolbar = Scope:New(Jian.Toolbar, {
+Scope:ToolbarButton({
+    Toolbar = Scope:Toolbar({
         Name = "JianTest"
     }),
 
@@ -31,37 +31,37 @@ local ToggleButton : PluginToolbarButton = Scope:New(Jian.ToolbarButton, {
 })
 
 local function Construct()
-    local Background = Scope:New(Jian.Background, {
+    Scope:Background({
         Parent = Widget,
     })
 
-    local ListSection = Scope:New(Jian.ScrollingList, {
+    local ListSection = Scope:ScrollingList({
         Parent = Widget,
 
         [Seam.Children] = {
-            Scope:New(Jian.Padding, {}),
+            Scope:Padding({}),
         }
     })
 
     for Index = 1, 5 do -- Multiple sections for testing
-        Scope:New(Jian.ListSection, {
+        Scope:ListSection({
             Text = "Test Section " .. tostring(Index),
             Parent = ListSection,
 
             [Seam.Children] = {
-                Scope:New(Jian.Text, {
+                Scope:Text({
                     Text = "Example Text Label",
                 }),
 
-                Scope:New(Jian.TextBox, {
+                Scope:TextBox({
                     Title = "Test Input",
                 }),
 
-                Scope:New(Jian.TextButton, {
+                Scope:TextButton({
                     
                 }),
 
-                Scope:New(Jian.Checkbox, {
+                Scope:Checkbox({
                     Title = "Test Checkbox"
                 }),
             }
