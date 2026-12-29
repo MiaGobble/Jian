@@ -1,145 +1,98 @@
 -- Imports
-local Seam = require(script.Parent.Packages.Seam)
-local Jian = require(script.Parent.Jian)
-local Scope = Seam.Scope(Seam):InnerScope(Jian)
+local TestPlugin = script.Parent
+local Sections = TestPlugin.Sections
+local Seam = require(TestPlugin.Packages.Seam)
+local Jian = require(TestPlugin.Jian)
+
+-- Constants extended
+const SECTIONS = {
+    {Title = "Text", Build = require(Sections.Text)},
+    {Title = "Buttons", Build = require(Sections.Buttons)},
+    {Title = "Text box", Build = require(Sections.TextBox)},
+    {Title = "Slider", Build = require(Sections.Slider)},
+    {Title = "Dropdown", Build = require(Sections.Dropdown)},
+    {Title = "Color picker", Build = require(Sections.ColorPicker)},
+    {Title = "Color sequence", Build = require(Sections.ColorSequence)},
+    {Title = "Curve", Build = require(Sections.Curve)},
+    {Title = "Nested sections", Build = require(Sections.NestedSections)},
+}
 
 -- Variables
+local Scope = Seam.Scope(Seam):InnerScope(Jian)
+local IsActive = Scope:Value(true)
+local SectionsScope = nil
+
 local Widget : DockWidgetPluginGui, List : ScrollingFrame = Scope:ListWidget({
-    InitialDockState = Enum.InitialDockState.Float,
-    InitialEnabled = false,
-    OverridePreviousState = false,
-    DefaultWidth = 300,
-    DefaultHeight = 500,
-    MinimumWidth = 150,
-    MinimumHeight = 150,
-    WidgetId = "JianTest",
-    WidgetName = "Jian Test",
+    WidgetId = "JianTestPlugin",
+    Title = "Jian Test Plugin",
+    DefaultWidth = 340,
+    DefaultHeight = 640,
+    MinimumWidth = 240,
+    MinimumHeight = 200,
+})
+
+local IsWidgetOpen = Scope:Value(Widget.Enabled)
+
+-- Also shows that destroying a scope cleans up everything made in it
+local function BuildSections()
+    if SectionsScope then
+        SectionsScope:Destroy()
+    end
+
+    SectionsScope = Scope:InnerScope()
+
+    for index, section in SECTIONS do
+        SectionsScope:ListSection({
+            Parent = List,
+            LayoutOrder = index,
+            Text = section.Title,
+            DefaultOpen = index == 1,
+            [Seam.Children] = section.Build(SectionsScope, IsActive),
+        })
+    end
+end
+
+Seam.New(Widget, {
+    [Seam.FollowProperty "Enabled"] = IsWidgetOpen,
 })
 
 Scope:ToolbarButton({
     Toolbar = Scope:Toolbar({
-        Name = "JianTest"
+        Name = "Jian",
     }),
 
-    Name = "Toggle Test Widget",
-    ToolTip = "Hi, I'm a tooltip!",
+    Name = "Test Plugin",
+    ToolTip = "Show or hide the Jian test plugin",
     Image = "rbxassetid://12886904115",
+    Active = IsWidgetOpen,
+    ClickableWhenViewportHidden = true,
 
     [Seam.OnEvent "Click"] = function()
         Widget.Enabled = not Widget.Enabled
     end,
 })
 
-local function Construct()
-    local InputText = Scope:Value("Shared text")
-    local SliderValue = Scope:Value(1)
-    local Material = Scope:Value("")
+Scope:Row({
+    Parent = List,
+    LayoutOrder = 0,
+    HorizontalAlignment = Enum.HorizontalAlignment.Left,
 
-    local PickerColor = Scope:Value(Color3.new(1, 0, 0))
-    local ActivePointIndex = Scope:Value(1)
+    [Seam.Children] = {
+        Scope:Checkbox({
+            Title = "Enabled",
+            Value = IsActive,
+        }),
 
-    local ColorSequencePoints = Scope:Value({
-        Jian.ColorPoints.FromColor3(Color3.new(1, 0, 0), 0),
-        Jian.ColorPoints.FromColor3(Color3.new(0, 0, 1), 1),
-    })
+        Scope:TextButton({
+            Text = "Rebuild",
+            Size = UDim2.fromOffset(90, 30),
+            [Seam.OnEvent "Activated"] = BuildSections,
+        }),
+    },
+})
 
-    Scope:OnChanged(PickerColor, function()
-        local Index = ActivePointIndex:Get()
-        local Points = table.clone(ColorSequencePoints:Get())
+BuildSections()
 
-        if Index == nil or Jian.ColorPoints.ToColor3(Points[Index]) == PickerColor:Get() then
-            return
-        end
-
-        Points[Index] = Jian.ColorPoints.FromColor3(PickerColor:Get(), Points[Index].Time)
-        ColorSequencePoints:Set(Points)
-    end)
-
-    Scope:ListSection({
-        Text = "Editors",
-        Parent = List,
-        DefaultOpen = true,
-
-        [Seam.Children] = {
-            Scope:ColorSequenceEditor({
-                Points = ColorSequencePoints,
-                ActivePointIndex = ActivePointIndex,
-
-                OnEditPoint = function(index : number?)
-                    if index then
-                        PickerColor:Set(Jian.ColorPoints.ToColor3(ColorSequencePoints:Get()[index]))
-                    end
-                end,
-            }),
-
-            Scope:ColorPicker({
-                Value = PickerColor,
-            }),
-
-            Scope:CurveEditor({}),
-        },
-    })
-
-    for Index = 1, 5 do -- Multiple sections for testing
-        Scope:ListSection({
-            Text = "Test Section " .. tostring(Index),
-            Parent = List,
-            DefaultOpen = Index == 1,
-
-            [Seam.Children] = {
-                Scope:Text({
-                    Text = "Example Text Label",
-                }),
-
-                Scope:TextBox({
-                    Title = "Test Input",
-                    Value = InputText,
-                }),
-
-                Scope:Text({
-                    Text = InputText,
-                    TextWrapped = true,
-                    TextColor3 = Jian.Styles.TextColorMuted,
-                }),
-
-                Scope:Row({
-                    [Seam.Children] = {
-                        Scope:TextButton({
-                            Text = "Left",
-                            Size = UDim2.new(0.5, -4, 1, 0),
-                        }),
-
-                        Scope:TextButton({
-                            Text = "Right",
-                            Size = UDim2.new(0.5, -4, 1, 0),
-                        }),
-                    },
-                }),
-
-                Scope:Slider({
-                    Title = "Test Slider",
-                    Min = 0.5,
-                    Max = 2,
-                    Step = 0.1,
-                    Value = SliderValue,
-                }),
-
-                Scope:Dropdown({
-                    Value = Material,
-                    Options = {"Brick", "Fabric", "Glass", "Grass", "Ice", "Marble", "Metal", "Neon", "Sand", "Wood"},
-                    PlaceholderText = "Pick a material",
-                }),
-
-                Scope:TextButton({
-                    
-                }),
-
-                Scope:Checkbox({
-                    Title = "Test Checkbox"
-                }),
-            }
-        })
-    end
-end
-
-Construct()
+plugin.Unloading:Connect(function()
+    Scope:Destroy()
+end)

@@ -1,0 +1,14 @@
+{
+  "name": "简测试插件",
+  "tree": {
+    "$path": "TestPlugin",
+
+    "Packages": {
+      "$path": "roblox_packages"
+    },
+
+    "Jian": {
+      "$path": "Jian"
+    }
+  }
+}
