@@ -37,5 +37,3 @@ Create `default.project.json`, which puts the packages next to your code:
   }
 }
 ```
-
-Next, we'll [open a widget](/guide/open-a-widget).
