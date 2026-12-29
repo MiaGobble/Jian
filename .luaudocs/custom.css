@@ -1,25 +1,114 @@
 /*
- * Your site's styling, loaded on every page after LuauDocs's Material 3
- * Expressive theme. Setting `--vp-c-brand-1` automatically tints the tonal
- * surface ladder, active navigation pills, badges, and focus rings.
- *
- * All default-theme variables:
- * https://vitepress.dev/guide/extending-default-theme#customizing-css
- *
- * Delete this file and the next build stops loading it.
+ * Matches Jian/Modules/Styles.luau. Jian only has a dark theme, so light mode gets
+ * the same colors and the switch is hidden.
  */
-:root {
-	/* --vp-c-brand-1: #2f54c6; */
-	/* --vp-c-brand-2: #2445ad; */
-	/* --vp-c-brand-3: #2f54c6; */
+:root,
+.dark {
+	--jian-background: #1b1b1b;
+	--jian-card: #222222;
+	--jian-text-box: #2a2a2a;
+	--jian-panel-stroke: #303030;
+	--jian-button: #343434;
+	--jian-scroll-bar: #5b5b5b;
+	--jian-accent: #0059ff;
+	--jian-accent-text: #7aa7ff; /* The accent is too dark to read as text on gray */
+	--jian-text: #ffffff;
+	--jian-text-muted: #b4b4b4;
+	--jian-text-inactive: #a3a3a3;
 
-	/* Override bundled Google Sans Flex or Fira Code VF: */
-	/* --vp-font-family-base: "Inter", sans-serif; */
-	/* --vp-font-family-mono: "JetBrains Mono", monospace; */
+	color-scheme: dark;
+
+	/* Builder Sans can't be bundled, because its license doesn't allow sharing the files */
+	--vp-font-family-base: "Builder Sans", "Google Sans Flex", "Google Sans Flex Fallback", sans-serif;
+	--m3-rond-label: 0;
+	--m3-rond-title: 0;
+	--m3-rond-display: 0;
+
+	/* Colors */
+	--vp-c-brand-1: var(--jian-accent-text);
+	--vp-c-brand-2: #a3c2ff;
+	--vp-c-brand-3: var(--jian-accent);
+	--vp-c-text-1: var(--jian-text);
+	--vp-c-text-2: var(--jian-text-muted);
+	--vp-c-text-3: var(--jian-text-inactive);
+	--m3-surface-lowest: var(--jian-background);
+	--m3-surface: var(--jian-background);
+	--m3-surface-low: var(--jian-card);
+	--m3-surface-container: var(--jian-card);
+	--m3-surface-high: var(--jian-text-box);
+	--m3-surface-highest: var(--jian-button);
+	--m3-primary: var(--jian-accent);
+	--m3-on-primary: var(--jian-text);
+	--m3-primary-container: var(--jian-button);
+	--m3-on-primary-container: var(--jian-text);
+	--m3-secondary: var(--jian-accent-text);
+	--m3-secondary-container: var(--jian-button);
+	--m3-on-secondary-container: var(--jian-text);
+	--m3-outline: var(--jian-scroll-bar);
+	--m3-outline-variant: var(--jian-panel-stroke);
+	--m3-scrim: rgb(0 0 0 / 0.55);
+	--m3-dialog-card-bg: var(--jian-text-box);
+	--m3-shadow-menu: none;
+	--m3-shadow-dialog: none;
+
+	/* Badges and callouts */
+	--luaudocs-server: var(--jian-text-muted);
+	--luaudocs-client: var(--jian-text-muted);
+	--luaudocs-plugin: var(--jian-text-muted);
+	--luaudocs-server-bg: var(--jian-button);
+	--luaudocs-client-bg: var(--jian-button);
+	--luaudocs-plugin-bg: var(--jian-button);
+	--vp-badge-warning-bg: #362912;
+	--vp-badge-warning-text: #f9c86c;
+	--vp-badge-danger-bg: #3b1c24;
+	--vp-badge-danger-text: #ffb3be;
+	--vp-custom-block-important-bg: var(--jian-card);
+	--vp-custom-block-important-text: var(--jian-text);
+	--vp-custom-block-important-code-bg: var(--jian-button);
+	--vp-custom-block-warning-bg: #352812;
+	--vp-custom-block-warning-text: #fbd07c;
+	--vp-custom-block-warning-code-bg: #453418;
+	--vp-custom-block-danger-bg: #3b1c24;
+	--vp-custom-block-danger-text: #ffb3be;
+	--vp-custom-block-danger-code-bg: #4d242e;
+	--vp-custom-block-caution-bg: #3b1c24;
+	--vp-custom-block-caution-text: #ffb3be;
+	--vp-custom-block-caution-code-bg: #4d242e;
+
+	/* Nothing in Jian has rounded corners */
+	--m3-shape-xs: 0px;
+	--m3-shape-sm: 0px;
+	--m3-shape-md: 0px;
+	--m3-shape-lg: 0px;
+	--m3-shape-lg-inc: 0px;
+	--m3-shape-xl: 0px;
+	--m3-shape-xl-inc: 0px;
+	--m3-shape-xxl: 0px;
+	--m3-shape-full: 0px;
+	--m3-shape-pill: 0px;
+	--m3-shape-pill-md: 0px;
+	--m3-shape-pill-sm: 0px;
+	--m3-shape-pill-xs: 0px;
+
+	/* Jian's springs don't bounce */
+	--m3-spring-fast-spatial: var(--m3-spring-fast-effects);
+	--m3-spring-default-spatial: var(--m3-spring-default-effects);
+	--m3-spring-slow-spatial: var(--m3-spring-slow-effects);
 }
 
-.dark {
-	/* --vp-c-brand-1: #9cb4ff; */
-	/* --vp-c-brand-2: #b4c7ff; */
-	/* --vp-c-brand-3: #7e9bff; */
+.vp-doc div[class*="language-"],
+.VPFeatures .VPFeature.VPFeature,
+.VPLocalSearchBox .shell {
+	border: 1px solid var(--jian-panel-stroke);
+}
+
+.VPSwitchAppearance,
+.VPNavBarAppearance,
+.VPNavScreenAppearance {
+	display: none !important;
+}
+
+html:not(.dark) :is(.shiki, .shiki-inline) span,
+html:not(.dark) .vp-doc div[class*="language-"] a.sig-link {
+	color: var(--shiki-dark, inherit);
 }
