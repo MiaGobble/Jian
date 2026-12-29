@@ -1,10 +1,11 @@
 return {
     -- Core 
-    BackgroundColor = Color3.fromRGB(35, 35, 35),
-    AccentColor = Color3.fromRGB(13, 153, 255),
-    AccentColorInactive = Color3.fromRGB(90, 90, 90),
-    TrackColor = Color3.fromRGB(36, 36, 36),
-    CornerRadius = 6,
+    BackgroundColor = Color3.fromRGB(27, 27, 27),
+    AccentColor = Color3.fromRGB(0, 89, 255),
+    AccentColorInactive = Color3.fromRGB(82, 82, 82),
+    TrackColor = Color3.fromRGB(28, 28, 28),
+    CardColor = Color3.fromRGB(34, 34, 34),
+    ScrollBarColor = Color3.fromRGB(91, 91, 91),
     Padding = 15,
 
     -- Text
@@ -15,27 +16,27 @@ return {
     TextSize = 14,
 
     -- Button
-    ButtonDefaultColor = Color3.fromRGB(60, 60, 60),
-    ButtonHoverColor = Color3.fromRGB(70, 70, 70),
-    ButtonPressColor = Color3.fromRGB(50, 50, 50),
-    ButtonInactiveColor = Color3.fromRGB(40, 40, 40),
+    ButtonDefaultColor = Color3.fromRGB(52, 52, 52),
+    ButtonHoverColor = Color3.fromRGB(62, 62, 62),
+    ButtonPressColor = Color3.fromRGB(42, 42, 42),
+    ButtonInactiveColor = Color3.fromRGB(32, 32, 32),
 
     -- Text box
-    TextBoxDefaultColor = Color3.fromRGB(50, 50, 50),
-    TextBoxFocusedColor = Color3.fromRGB(70, 70, 70),
-    TextBoxInactiveColor = Color3.fromRGB(50, 50, 50),
+    TextBoxDefaultColor = Color3.fromRGB(42, 42, 42),
+    TextBoxFocusedColor = Color3.fromRGB(62, 62, 62),
+    TextBoxInactiveColor = Color3.fromRGB(42, 42, 42),
     TextBoxTitleTextSize = 12,
 
     -- Stroke
-    StrokeDefaultColor = Color3.fromRGB(40, 40, 40),
-    StrokeHoverColor = Color3.fromRGB(60, 60, 60),
-    StrokePressColor = Color3.fromRGB(50, 50, 50),
-    PanelStrokeColor = Color3.fromRGB(56, 56, 56),
+    StrokeDefaultColor = Color3.fromRGB(32, 32, 32),
+    StrokeHoverColor = Color3.fromRGB(52, 52, 52),
+    StrokePressColor = Color3.fromRGB(42, 42, 42),
+    PanelStrokeColor = Color3.fromRGB(48, 48, 48),
     StrokeThickness = 1,
 
     -- Graph
-    GraphBackgroundColor = Color3.fromRGB(18, 19, 24),
-    GraphGridColor = Color3.fromRGB(40, 40, 46),
+    GraphBackgroundColor = Color3.fromRGB(10, 11, 16),
+    GraphGridColor = Color3.fromRGB(32, 32, 38),
 
     -- List section
     ListSectionDimFactor = 0.65,

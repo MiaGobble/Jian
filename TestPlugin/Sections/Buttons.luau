@@ -42,6 +42,16 @@ return function(scope : any, isActive : any) : {any}
             end,
         }),
 
+        scope:IconButton({
+            Image = "rbxassetid://12886904115",
+            Tooltip = "An icon button. This tooltip is long enough to wrap onto a second line.",
+            Active = isActive,
+
+            [Seam.OnEvent "Activated"] = function()
+                ClickCount:Set(ClickCount:Get() + 1)
+            end,
+        }),
+
         scope:Checkbox({
             Title = "Checkbox",
             Value = IsChecked,

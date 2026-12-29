@@ -9,11 +9,16 @@ const SECTIONS = {
     {Title = "Text", Build = require(Sections.Text)},
     {Title = "Buttons", Build = require(Sections.Buttons)},
     {Title = "Text box", Build = require(Sections.TextBox)},
+    {Title = "Search", Build = require(Sections.Search)},
     {Title = "Slider", Build = require(Sections.Slider)},
     {Title = "Dropdown", Build = require(Sections.Dropdown)},
+    {Title = "Property rows", Build = require(Sections.PropertyRows)},
+    {Title = "Settings", Build = require(Sections.Settings)},
     {Title = "Color picker", Build = require(Sections.ColorPicker)},
     {Title = "Color sequence", Build = require(Sections.ColorSequence)},
     {Title = "Curve", Build = require(Sections.Curve)},
+    {Title = "Cards and tabs", Build = require(Sections.CardsAndTabs)},
+    {Title = "Overlays", Build = require(Sections.Overlays)},
     {Title = "Nested sections", Build = require(Sections.NestedSections)},
 }
 
@@ -47,7 +52,7 @@ local function BuildSections()
             LayoutOrder = index,
             Text = section.Title,
             DefaultOpen = index == 1,
-            [Seam.Children] = section.Build(SectionsScope, IsActive),
+            [Seam.Children] = section.Build(SectionsScope, IsActive, Widget),
         })
     end
 end

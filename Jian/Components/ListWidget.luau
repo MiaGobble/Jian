@@ -14,7 +14,6 @@ AssertStructure(Plugin, Seam)
 
 return function(scope : any, properties : {[any] : any}) : (DockWidgetPluginGui, ScrollingFrame)
     local WidgetObject = Widget(scope, properties)
-    WidgetObject.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 
     Background(scope, {
         Parent = WidgetObject,

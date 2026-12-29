@@ -21,6 +21,12 @@ return function(scope : any, isActive : any) : {any}
             Active = isActive,
         }),
 
+        scope:TextArea({
+            Title = "Text area, same value",
+            Value = Value,
+            Active = isActive,
+        }),
+
         scope:TextButton({
             Text = "Clear from code",
             Size = UDim2.new(1, 0, 0, 30),

@@ -21,6 +21,7 @@ return function(scope : any, properties : {[any] : any}) : DockWidgetPluginGui
 
     local Widget = scope:AddObject(Plugin:CreateDockWidgetPluginGuiAsync(properties.WidgetId or "", WidgetInfo))
     Widget.Title = properties.Title or properties.WidgetId or ""
+    Widget.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 
     return Widget
 end
