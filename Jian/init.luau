@@ -6,6 +6,7 @@ local Jian = {}
 
 -- Imports
 local Components = script.Components
+local Modules = script.Modules
 
 Jian.Toolbar = require(Components.Toolbar)
 Jian.ToolbarButton = require(Components.ToolbarButton)
@@ -20,5 +21,16 @@ Jian.TextBox = require(Components.TextBox)
 Jian.ImageButton = require(Components.ImageButton)
 Jian.Checkbox = require(Components.Checkbox)
 Jian.ScrollingList = require(Components.ScrollingList)
+Jian.Row = require(Components.Row)
+Jian.ListWidget = require(Components.ListWidget)
+Jian.Slider = require(Components.Slider)
+Jian.Dropdown = require(Components.Dropdown)
+Jian.ColorPicker = require(Components.ColorPicker)
+Jian.ColorSequenceEditor = require(Components.ColorSequenceEditor)
+Jian.CurveEditor = require(Components.CurveEditor)
+Jian.ColorPoints = require(Modules.ColorPoints)
+Jian.CurvePoints = require(Modules.CurvePoints)
+Jian.Drag = require(Modules.Drag)
+Jian.Styles = require(Modules.Styles)
 
 return Jian

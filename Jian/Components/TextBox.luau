@@ -22,7 +22,7 @@ return function(scope : any, properties : {[any] : any}) : TextBox
         BackgroundTransparency = 0,
         FontFace = Styles.TextFont,
         TextSize = Styles.TextSize,
-        Text = "",
+        Text = properties.Value or "",
         PlaceholderText = "Type here...",
 
         TextColor3 = scope:Match(IsActive, {
@@ -38,6 +38,8 @@ return function(scope : any, properties : {[any] : any}) : TextBox
                 [false] = Styles.TextBoxDefaultColor,
             }),
         }), 30, 1),
+
+        [Seam.FollowProperty "Text"] = properties.Value,
 
         [Seam.OnEvent "Focused"] = function()
             IsFocused:Set(true)
@@ -76,5 +78,5 @@ return function(scope : any, properties : {[any] : any}) : TextBox
         })
     end
 
-    return Seam.New(Input, Seam.Strip(properties, {"Title", "Active"}))
+    return Seam.New(Input, Seam.Strip(properties, {"Title", "Active", "Value"}))
 end

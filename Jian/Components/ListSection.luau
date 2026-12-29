@@ -1,3 +1,6 @@
+-- Constants
+const BUTTON_HEIGHT = 25
+
 -- Services
 local Plugin = script:FindFirstAncestorOfClass("Plugin")
 
@@ -14,6 +17,7 @@ AssertStructure(Plugin, Seam)
 return function(scope : any, properties : {[any] : any}) : Frame
     local IsActive = if properties.Active == nil then true else properties.Active
     local IsOpen = scope:Value(properties.DefaultOpen == true)
+    local ContentSize = scope:Value(Vector2.zero)
 
     local ChildrenFrame = scope:New("Frame", {
         LayoutOrder = 2,
@@ -21,15 +25,19 @@ return function(scope : any, properties : {[any] : any}) : Frame
         Size = UDim2.fromScale(1, 0),
         AutomaticSize = Enum.AutomaticSize.Y,
 
+        [Seam.FollowProperty "AbsoluteSize"] = ContentSize,
+
         [Seam.Children] = {
             ListLayout(scope, {}),
             properties[Seam.Children],
         },
     })
 
+    ContentSize:Set(ChildrenFrame.AbsoluteSize)
+
     local Button = TextButton(scope, {
         Text = properties.Text,
-        Size = UDim2.new(1, 0, 0, 25),
+        Size = UDim2.new(1, 0, 0, BUTTON_HEIGHT),
         LayoutOrder = 1,
         Active = IsActive,
         DimFactor = 0.3,
@@ -71,9 +79,9 @@ return function(scope : any, properties : {[any] : any}) : Frame
 
         Size = scope:Spring(scope:Computed(function(use)
             if use(IsOpen) then
-                return UDim2.new(1, 0, 0, Button.AbsoluteSize.Y + ChildrenFrame.AbsoluteSize.Y + Layout.Padding.Offset)
+                return UDim2.new(1, 0, 0, BUTTON_HEIGHT + Layout.Padding.Offset + use(ContentSize).Y)
             else
-                return UDim2.new(1, 0, 0, Button.AbsoluteSize.Y)
+                return UDim2.new(1, 0, 0, BUTTON_HEIGHT)
             end
         end), 30, 1),
 
