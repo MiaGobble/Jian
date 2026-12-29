@@ -16,20 +16,20 @@ hero:
       link: /api/
 
 features:
-  - title: Looks like Studio
-    details: 35 dark components for plugin widgets, from buttons and text boxes to tabs, tooltips and dialogs.
+  - title: Readable and attractive
+    details: 35 components with a visual style that is easy on your users, and a simple syntax for you.
     link: /api/
     linkText: See every component
   - title: Made with Seam
     details: Give a slider or checkbox a Seam value. Dragging or clicking updates it, and setting it updates the UI.
     link: /api/Jian
     linkText: See how to use it
-  - title: Color and curve editors
-    details: Edit a Color3, ColorSequence or NumberSequence in your own widget, with draggable points and Bezier handles.
+  - title: Includes the essentials
+    details: Text, buttons, checkboxes, sliders, dropdowns, text boxes and scrolling lists, all inside a dock widget.
+    link: /api/ListWidget
+    linkText: Start with a widget
+  - title: Lots of extras
+    details: Color pickers, gradient and curve editors, instance pickers, tabs, tooltips, loading screens and confirm dialogs.
     link: /api/CurveEditor
     linkText: See the curve editor
-  - title: Rows for properties
-    details: Build a Properties window of your own, with inputs for numbers, vectors, ranges and instances.
-    link: /api/PropertyRow
-    linkText: See property rows
 ---
