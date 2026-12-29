@@ -1,3 +1,3 @@
 # Jiǎn
 
-Build: `rojo build plugin.project.json --plugin JianTestPlugin.rbxm --watch`
+Build: `rojo build default.project.json --plugin JianTestPlugin.rbxm --watch`
