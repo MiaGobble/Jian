@@ -1,5 +1,5 @@
 name = "miagobble/jian"
-version = "0.2.0"
+version = "1.0.0"
 description = "A UI kit for Roblox Studio plugins, made with Seam"
 authors = ["Mia Gobble"]
 repository = "https://github.com/MiaGobble/Jian"
