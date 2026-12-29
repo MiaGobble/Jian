@@ -37,6 +37,21 @@ end
 
 AssertStructure(Plugin, Seam)
 
+--[=[
+    @interface SequencePreviewProperties
+    .Value ColorSequence | NumberSequence | State<ColorSequence> | State<NumberSequence> -- Sequence to show
+    .Active (boolean | State<boolean>)? -- Whether the button can be clicked. Defaults to `true`.
+]=]
+
+--[=[
+    Creates a button that shows a `ColorSequence` as a gradient or a `NumberSequence` as a line. Use its `Activated` event to open an editor. Other properties go to the `TextButton`.
+
+    The kind of preview comes from the type that `Value` holds when the component is created, so don't switch types later.
+
+    @param scope Scope
+    @param properties SequencePreviewProperties
+    @return TextButton
+]=]
 return function(scope : any, properties : {[any] : any}) : TextButton
     local Value = properties.Value
     local IsColor = typeof(Seam.GetValue(Value)) == "ColorSequence"

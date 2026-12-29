@@ -9,6 +9,13 @@ local Seam = if Plugin and Plugin:FindFirstChild("Seam", true) then require(Plug
 
 AssertStructure(Plugin, Seam)
 
+--[=[
+    Creates 15 pixels of padding on every side. Properties go to the `UIPadding`.
+
+    @param scope Scope
+    @param properties {[any]: any}
+    @return UIPadding
+]=]
 return function(scope : any, properties : {[any] : any}) : UIPadding
     local UIPadding = scope:New("UIPadding", {
         PaddingBottom = UDim.new(0, Styles.Padding),

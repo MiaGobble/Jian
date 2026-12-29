@@ -13,6 +13,27 @@ local Text = require(script.Parent.Text)
 
 AssertStructure(Plugin, Seam)
 
+--[=[
+    @interface LoadingOverlayProperties
+    .Visible (boolean | State<boolean>)? -- Defaults to `true`
+    .Text (string | State<string>)? -- Text under the icon. Defaults to `"Loading..."`.
+]=]
+
+--[=[
+    Creates an overlay with a spinning icon that blocks clicks on everything behind it. Parent it to the widget instead of a list, so it covers everything. Other properties go to the `Frame`.
+
+    ```lua
+    Scope:LoadingOverlay({
+        Parent = Widget,
+        Visible = IsLoading,
+        Text = "Uploading...",
+    })
+    ```
+
+    @param scope Scope
+    @param properties LoadingOverlayProperties
+    @return Frame
+]=]
 return function(scope : any, properties : {[any] : any}) : Frame
     local IsVisible = if properties.Visible == nil then true else properties.Visible
 

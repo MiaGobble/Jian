@@ -10,6 +10,28 @@ local Tooltip = require(script.Parent.Tooltip)
 
 AssertStructure(Plugin, Seam)
 
+--[=[
+    @interface IconButtonProperties
+    .Active (boolean | State<boolean>)? -- Whether the button can be clicked. Defaults to `true`.
+    .Tooltip (string | State<string>)? -- Text of a [Tooltip] for the button
+]=]
+
+--[=[
+    Creates a small icon button without a background. The icon brightens and grows when hovered. Other properties go to the `ImageButton`.
+
+    ```lua
+    Scope:IconButton({
+        Image = "rbxassetid://12886904115",
+        Tooltip = "Refresh",
+
+        [Seam.OnEvent "Activated"] = Refresh,
+    })
+    ```
+
+    @param scope Scope
+    @param properties IconButtonProperties
+    @return ImageButton
+]=]
 return function(scope : any, properties : {[any] : any}) : ImageButton
     local IsActive = if properties.Active == nil then true else properties.Active
     local State = scope:Value("Idle")

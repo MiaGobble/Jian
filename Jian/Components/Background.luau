@@ -9,6 +9,13 @@ local Seam = if Plugin and Plugin:FindFirstChild("Seam", true) then require(Plug
 
 AssertStructure(Plugin, Seam)
 
+--[=[
+    Creates a frame that fills its parent with the background color. Properties go to the `Frame`.
+
+    @param scope Scope
+    @param properties {[any]: any}
+    @return Frame
+]=]
 return function(scope : any, properties : {[any] : any}) : Frame
     local Frame = scope:New("Frame", {
         BackgroundColor3 = Styles.BackgroundColor,

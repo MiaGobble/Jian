@@ -1,0 +1,34 @@
+title = "Jian 简"
+description = "Documentation"
+
+[source]
+entries = ["Jian"]
+exclude = ["Jian/Modules/**"]
+# projectFile = "default.project.json"
+
+[repo]
+url = "https://github.com/MiaGobble/Jian"
+# branch = "main"
+
+# [site]
+# accent = "#0077d4"
+# siteTitle = "Short Name"
+# logo = "/logo.svg"          # auto-detected from public/logo.{svg,png}
+# favicon = "/favicon.ico"    # auto-detected from public/favicon.* or logo
+# ogImage = "/og.png"         # auto-detected from public/og.{png,jpg,webp}
+# footer = { copyright = "© 简测试插件" }
+# extraNav = [{ text = "FAQ", link = "/faq" }]
+# socialLinks = [{ icon = "discord", link = "https://discord.gg/..." }]
+
+# [api]
+# includePrivate = false
+# linkRobloxTypes = true
+# reportUndocumented = false
+
+[docs]
+# dir = ".luaudocs"
+# url = "https://docs.example.com"
+# changelog = true
+# includeReadme = true
+# llms = false
+# model = false

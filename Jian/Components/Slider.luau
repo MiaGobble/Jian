@@ -16,6 +16,36 @@ local Text = require(script.Parent.Text)
 
 AssertStructure(Plugin, Seam)
 
+--[=[
+    @interface SliderProperties
+    .Value Value<number>? -- The number. Defaults to a new value of `Min`.
+    .Min number? -- Left end of the slider. Defaults to 0.
+    .Max number? -- Right end of the slider. Defaults to 1.
+    .Step number? -- Rounds input to a multiple of this
+    .Title (string | State<string>)? -- Text above the slider
+    .AllowOutOfRangeText boolean? -- Lets typed numbers go past `Min` and `Max`. Defaults to `false`.
+    .Active (boolean | State<boolean>)? -- Whether the slider can be changed. Defaults to `true`.
+]=]
+
+--[=[
+    Creates a slider with a title, its range, and a [NumberInput] for typing an exact number. Other properties go to the outer `Frame`.
+
+    ```lua
+    local Speed = Scope:Value(16)
+
+    Scope:Slider({
+        Title = "Speed",
+        Value = Speed,
+        Min = 0,
+        Max = 100,
+        Step = 1,
+    })
+    ```
+
+    @param scope Scope
+    @param properties SliderProperties
+    @return Frame
+]=]
 return function(scope : any, properties : {[any] : any}) : Frame
     local IsActive = if properties.Active == nil then true else properties.Active
     local Min = properties.Min or 0

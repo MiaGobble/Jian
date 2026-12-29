@@ -49,6 +49,26 @@ end
 
 AssertStructure(Plugin, Seam)
 
+--[=[
+    @interface InstancePickerProperties
+    .Value Value<Instance?>? -- The picked instance. Defaults to a new value of `nil`.
+    .ClassName string? -- Class the instance must be or inherit from. Defaults to `"Instance"`.
+    .IsPicking Value<boolean>? -- Set to `true` while the picker waits for a selection. Only one picker waits at a time.
+    .PlaceholderText (string | State<string>)? -- Shown while nothing is picked. Defaults to `"None"`.
+    .Active (boolean | State<boolean>)? -- Whether the button can be pressed. Turning this off cancels picking. Defaults to `true`.
+]=]
+
+--[=[
+    Creates a button that picks an instance from the Explorer or the viewport. Press it, then select an instance that matches `ClassName`. Pressing it again cancels. Other properties go to the `TextButton`.
+
+    :::caution
+    Picking uses Studio's real selection, and restores the old selection afterwards. If your plugin listens to `Selection.SelectionChanged`, pass `IsPicking` and ignore changes while it is `true`.
+    :::
+
+    @param scope Scope
+    @param properties InstancePickerProperties
+    @return TextButton
+]=]
 return function(scope : any, properties : {[any] : any}) : TextButton
     local IsActive = if properties.Active == nil then true else properties.Active
     local Value = properties.Value or scope:Value(nil)

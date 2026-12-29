@@ -13,6 +13,19 @@ local TextBox = require(script.Parent.TextBox)
 
 AssertStructure(Plugin, Seam)
 
+--[=[
+    @interface SearchBoxProperties
+    .Value Value<string>? -- Text in the box. Defaults to a new value of `""`.
+    .Active (boolean | State<boolean>)? -- Whether the box can be typed in. Defaults to `true`.
+]=]
+
+--[=[
+    Creates a text box for searching, with a button that clears it. Filter your content from `Value`. Other properties go to the `TextBox`.
+
+    @param scope Scope
+    @param properties SearchBoxProperties
+    @return TextBox
+]=]
 return function(scope : any, properties : {[any] : any}) : TextBox
     local IsActive = if properties.Active == nil then true else properties.Active
     local Value = properties.Value or scope:Value("")

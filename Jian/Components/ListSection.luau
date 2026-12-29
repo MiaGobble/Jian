@@ -14,6 +14,31 @@ local ListLayout = require(script.Parent.ListLayout)
 
 AssertStructure(Plugin, Seam)
 
+--[=[
+    @interface ListSectionProperties
+    .Text string | State<string> -- Text of the header
+    .DefaultOpen boolean? -- Whether the section starts open. Defaults to `false`.
+    .Active (boolean | State<boolean>)? -- Turning this off closes the section and locks it. Defaults to `true`.
+]=]
+
+--[=[
+    Creates a section that opens and closes when its header is clicked. `[Seam.Children]` are listed under the header, and the section's height follows them. Other properties go to the outer `Frame`.
+
+    ```lua
+    Scope:ListSection({
+        Text = "Settings",
+        DefaultOpen = true,
+
+        [Seam.Children] = {
+            Scope:Checkbox({Title = "Snap to grid"}),
+        },
+    })
+    ```
+
+    @param scope Scope
+    @param properties ListSectionProperties
+    @return Frame
+]=]
 return function(scope : any, properties : {[any] : any}) : Frame
     local IsActive = if properties.Active == nil then true else properties.Active
     local IsOpen = scope:Value(properties.DefaultOpen == true)

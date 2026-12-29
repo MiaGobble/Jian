@@ -334,6 +334,51 @@ end
 
 AssertStructure(Plugin, Seam)
 
+--[=[
+    @interface CurvePoint
+    .Time number -- Horizontal position, from 0 to 1
+    .Value number -- Vertical position, from 0 to 1
+    .InHandleX number -- Time of the left handle, relative to the point
+    .InHandleY number -- Value of the left handle, relative to the point
+    .OutHandleX number -- Time of the right handle, relative to the point
+    .OutHandleY number -- Value of the right handle, relative to the point
+]=]
+
+--[=[
+    @interface CurveEditorProperties
+    .Points Value<{CurvePoint}>? -- Points of the curve. Defaults to a new value that eases from 0 to 1.
+    .Active (boolean | State<boolean>)? -- Whether points can be changed. Defaults to `true`.
+]=]
+
+--[=[
+    Creates a graph for editing a curve with Bezier handles. Other properties go to the outer `Frame`.
+
+    - Click an empty spot to add a point, up to 20
+    - Drag a point or the end of a handle to move it
+    - Double-click a point to switch it between sharp and smooth
+    - Right-click a point to remove it
+
+    The first and last points stay at the ends and can't be removed, but their values can change.
+
+    Convert points with `Jian.CurvePoints.FromNumberSequence` and `Jian.CurvePoints.ToNumberSequence`. To change points from code, set `Points` to a new table instead of editing the current one.
+
+    ```lua
+    local CurvePoints, Min, Max = Jian.CurvePoints.FromNumberSequence(Emitter.Size)
+    local Points = Scope:Value(CurvePoints)
+
+    Scope:CurveEditor({
+        Points = Points,
+    })
+
+    Scope:OnChanged(Points, function()
+        Emitter.Size = Jian.CurvePoints.ToNumberSequence(Points:Get(), Min, Max)
+    end)
+    ```
+
+    @param scope Scope
+    @param properties CurveEditorProperties
+    @return Frame
+]=]
 return function(scope : any, properties : {[any] : any}) : Frame
     local IsActive = if properties.Active == nil then true else properties.Active
 

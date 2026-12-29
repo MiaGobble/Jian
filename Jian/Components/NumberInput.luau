@@ -16,6 +16,26 @@ local TextBox = require(script.Parent.TextBox)
 
 AssertStructure(Plugin, Seam)
 
+--[=[
+    @interface NumberInputProperties
+    .Value Value<number>? -- The number. Defaults to a new value of 0, or the closest number in range.
+    .Min number? -- Lowest number allowed. No limit by default.
+    .Max number? -- Highest number allowed. No limit by default.
+    .Step number? -- Rounds input to a multiple of this. Input isn't rounded by default, but the box shows at most three decimals.
+    .DragSpeed number? -- Change per pixel dragged. Defaults to `Step`, or 0.05 without one.
+    .Title (string | State<string>)? -- Text left of the box. Without it, there is nothing to drag.
+    .Active (boolean | State<boolean>)? -- Whether the number can be changed. Defaults to `true`.
+]=]
+
+--[=[
+    Creates a text box that only accepts numbers. Dragging its title left or right also changes the number. Other properties go to the outer `Frame`.
+
+    Typed numbers apply when the box loses focus. Text that isn't a number changes back to the current value.
+
+    @param scope Scope
+    @param properties NumberInputProperties
+    @return Frame
+]=]
 return function(scope : any, properties : {[any] : any}) : Frame
     local IsActive = if properties.Active == nil then true else properties.Active
     local Min = properties.Min or -math.huge

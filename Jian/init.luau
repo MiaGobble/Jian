@@ -1,4 +1,28 @@
 --[=[
+    A UI kit for Roblox Studio plugins, made with Seam.
+
+    Every component is a function that takes a Seam scope and a table of properties. Add Jian to a scope to call components as methods:
+
+    ```lua
+    local Scope = Seam.Scope(Seam):InnerScope(Jian)
+    local IsEnabled = Scope:Value(true)
+
+    local Widget, List = Scope:ListWidget({
+        WidgetId = "MyPlugin",
+        Title = "My Plugin",
+    })
+
+    Scope:Checkbox({
+        Parent = List,
+        Title = "Enabled",
+        Value = IsEnabled,
+    })
+    ```
+
+    You can also pass the scope yourself, as in `Jian.Checkbox(Scope, {...})`.
+
+    In the property types, `Value<T>` is a Seam value that the component both reads and sets, made with `Scope:Value()`. `State<T>` is any Seam state, such as a value or a computed, and is only read.
+
     @class Jian
 ]=]
 
@@ -43,9 +67,13 @@ Jian.Tooltip = require(Components.Tooltip)
 Jian.SearchBox = require(Components.SearchBox)
 Jian.Tabs = require(Components.Tabs)
 Jian.ConfirmDialog = require(Components.ConfirmDialog)
+--- @ignore
 Jian.ColorPoints = require(Modules.ColorPoints)
+--- @ignore
 Jian.CurvePoints = require(Modules.CurvePoints)
+--- @ignore
 Jian.Drag = require(Modules.Drag)
+--- @ignore
 Jian.Styles = require(Modules.Styles)
 
 return Jian

@@ -170,6 +170,50 @@ end
 
 AssertStructure(Plugin, Seam)
 
+--[=[
+    @interface ColorPoint
+    .Time number -- Position in the gradient, from 0 to 1
+    .L number -- Oklab lightness
+    .A number -- Oklab green to red
+    .B number -- Oklab blue to yellow
+]=]
+
+--[=[
+    @interface ColorSequenceEditorProperties
+    .Points Value<{ColorPoint}>? -- Points of the gradient. Defaults to a new value with white at both ends.
+    .ActivePointIndex Value<number?>? -- Index of the selected point, ordered by time
+    .OnEditPoint ((index: number?) -> ())? -- Called with the index of a clicked point, or `nil` when a point is added, dragged or removed and your color picker should close
+    .Active (boolean | State<boolean>)? -- Whether points can be changed. Defaults to `true`.
+]=]
+
+--[=[
+    Creates an editor for the points of a color gradient. Other properties go to the outer `Frame`.
+
+    - Click the bar to add a point, up to 20
+    - Click a point's marker to edit its color, which calls `OnEditPoint`
+    - Drag a marker to move its point
+    - Right-click a marker to remove its point
+
+    The first and last points stay at the ends and can't be removed. The editor doesn't include a color picker, so open your own from `OnEditPoint`.
+
+    Points use Oklab colors. Convert them with `Jian.ColorPoints.FromColorSequence` and `Jian.ColorPoints.ToColorSequence`. To change points from code, set `Points` to a new table instead of editing the current one.
+
+    ```lua
+    local Points = Scope:Value(Jian.ColorPoints.FromColorSequence(Trail.Color))
+
+    Scope:ColorSequenceEditor({
+        Points = Points,
+    })
+
+    Scope:OnChanged(Points, function()
+        Trail.Color = Jian.ColorPoints.ToColorSequence(Points:Get())
+    end)
+    ```
+
+    @param scope Scope
+    @param properties ColorSequenceEditorProperties
+    @return Frame
+]=]
 return function(scope : any, properties : {[any] : any}) : Frame
     local IsActive = if properties.Active == nil then true else properties.Active
 

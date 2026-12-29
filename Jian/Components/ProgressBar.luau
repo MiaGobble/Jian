@@ -9,6 +9,18 @@ local Seam = if Plugin and Plugin:FindFirstChild("Seam", true) then require(Plug
 
 AssertStructure(Plugin, Seam)
 
+--[=[
+    @interface ProgressBarProperties
+    .Value (number | State<number>)? -- Progress from 0 to 1. Defaults to 0.
+]=]
+
+--[=[
+    Creates a thin bar that fills from left to right and animates when its value changes. Other properties go to the outer `Frame`.
+
+    @param scope Scope
+    @param properties ProgressBarProperties
+    @return Frame
+]=]
 return function(scope : any, properties : {[any] : any}) : Frame
     local Value = properties.Value or 0
 

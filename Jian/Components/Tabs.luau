@@ -15,6 +15,37 @@ local TextButton = require(script.Parent.TextButton)
 
 AssertStructure(Plugin, Seam)
 
+--[=[
+    @interface Tab
+    .Title string | State<string> -- Text of the tab's button
+    .Children {any}? -- Content of the tab's page
+]=]
+
+--[=[
+    @interface TabsProperties
+    .Tabs {Tab} -- Tabs from left to right. Changing the table later does nothing.
+    .Value Value<number>? -- Index of the selected tab. Defaults to a new value of 1.
+    .Active (boolean | State<boolean>)? -- Whether tabs can be switched. Defaults to `true`.
+]=]
+
+--[=[
+    Creates a row of tab buttons with the selected tab's page below. Every page is built up front, and only the selected one is visible. Other properties go to the outer `Frame`.
+
+    ```lua
+    Scope:Tabs({
+        Value = SelectedTab,
+
+        Tabs = {
+            {Title = "Color", Children = {Scope:ColorPicker({})}},
+            {Title = "Size", Children = {Scope:Slider({})}},
+        },
+    })
+    ```
+
+    @param scope Scope
+    @param properties TabsProperties
+    @return Frame
+]=]
 return function(scope : any, properties : {[any] : any}) : Frame
     local Tabs = properties.Tabs or {}
     local Value = properties.Value or scope:Value(1)

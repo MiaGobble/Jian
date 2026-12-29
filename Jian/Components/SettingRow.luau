@@ -15,6 +15,21 @@ local Text = require(script.Parent.Text)
 
 AssertStructure(Plugin, Seam)
 
+--[=[
+    @interface SettingRowProperties
+    .Title (string | State<string>)? -- Text next to the checkbox
+    .Description (string | State<string>)? -- Smaller text under the checkbox
+    .Value Value<boolean>? -- Whether the setting is on. Defaults to a new value of `false`.
+    .Active (boolean | State<boolean>)? -- Whether the setting can be changed. Defaults to `true`.
+]=]
+
+--[=[
+    Creates a [Checkbox] with a description below it. Other properties go to the outer `Frame`.
+
+    @param scope Scope
+    @param properties SettingRowProperties
+    @return Frame
+]=]
 return function(scope : any, properties : {[any] : any}) : Frame
     local Frame = scope:New("Frame", {
         Size = UDim2.fromScale(1, 0),

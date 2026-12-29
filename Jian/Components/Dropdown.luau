@@ -119,6 +119,32 @@ end
 
 AssertStructure(Plugin, Seam)
 
+--[=[
+    @interface DropdownProperties
+    .Options {any} | State<{any}> -- Options from top to bottom, shown with `tostring`. The button is turned off while this is empty.
+    .Value Value<any>? -- The selected option. Defaults to a new value of `nil`.
+    .PlaceholderText (string | State<string>)? -- Shown while nothing is selected. Defaults to `"Select"`.
+    .Active (boolean | State<boolean>)? -- Whether the menu can be opened. Turning this off closes it. Defaults to `true`.
+]=]
+
+--[=[
+    Creates a button that opens a menu of options. Other properties go to the `TextButton`.
+
+    The menu is parented to the widget, so scrolling lists and sections don't clip it. It opens above the button when there isn't enough room below.
+
+    ```lua
+    local Material = Scope:Value("Wood")
+
+    Scope:Dropdown({
+        Value = Material,
+        Options = {"Wood", "Metal", "Glass"},
+    })
+    ```
+
+    @param scope Scope
+    @param properties DropdownProperties
+    @return TextButton
+]=]
 return function(scope : any, properties : {[any] : any}) : TextButton
     local IsActive = if properties.Active == nil then true else properties.Active
     local Value = properties.Value or scope:Value(nil)

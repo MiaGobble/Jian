@@ -63,6 +63,19 @@ end
 
 AssertStructure(Plugin, Seam)
 
+--[=[
+    @interface ColorPickerProperties
+    .Value Value<Color3>? -- The color. Defaults to a new value of white.
+    .Active (boolean | State<boolean>)? -- Whether the color can be changed. Defaults to `true`.
+]=]
+
+--[=[
+    Creates a color picker with an area for hue and saturation, a slider for brightness, and the HSV numbers as text. Other properties go to the outer `Frame`.
+
+    @param scope Scope
+    @param properties ColorPickerProperties
+    @return Frame
+]=]
 return function(scope : any, properties : {[any] : any}) : Frame
     local IsActive = if properties.Active == nil then true else properties.Active
     local Value = properties.Value or scope:Value(Color3.new(1, 1, 1))

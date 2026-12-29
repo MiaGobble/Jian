@@ -9,6 +9,18 @@ local Seam = if Plugin and Plugin:FindFirstChild("Seam", true) then require(Plug
 
 AssertStructure(Plugin, Seam)
 
+--[=[
+    @interface ImageButtonProperties
+    .Active (boolean | State<boolean>)? -- Whether the button can be clicked. Defaults to `true`.
+]=]
+
+--[=[
+    Creates a button with an image on the same background as [TextButton]. For an icon without a background, use [IconButton]. Other properties go to the `ImageButton`.
+
+    @param scope Scope
+    @param properties ImageButtonProperties
+    @return ImageButton
+]=]
 return function(scope : any, properties : {[any] : any}) : ImageButton
     local IsActive = if properties.Active == nil then true else properties.Active
     local State = scope:Value("Idle")

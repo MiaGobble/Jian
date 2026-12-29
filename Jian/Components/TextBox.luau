@@ -10,6 +10,22 @@ local Text = require(script.Parent.Text)
 
 AssertStructure(Plugin, Seam)
 
+--[=[
+    @interface TextBoxProperties
+    .Value Value<string>? -- Text in the box. Typing updates it, and setting it updates the box.
+    .Title (string | State<string>)? -- Small text above the box
+    .Active (boolean | State<boolean>)? -- Whether the box can be typed in. Defaults to `true`.
+]=]
+
+--[=[
+    Creates a text box. Other properties go to the `TextBox`.
+
+    The title sits above the box, outside of its bounds, so leave room for it.
+
+    @param scope Scope
+    @param properties TextBoxProperties
+    @return TextBox
+]=]
 return function(scope : any, properties : {[any] : any}) : TextBox
     local IsActive = if properties.Active == nil then true else properties.Active
     local IsFocused = scope:Value(false)

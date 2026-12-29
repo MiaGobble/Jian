@@ -37,6 +37,26 @@ end
 
 AssertStructure(Plugin, Seam)
 
+--[=[
+    @interface VectorInputProperties
+    .Value Value<Vector2 | Vector3 | NumberRange>? -- Defaults to a new value of `Vector3.zero`
+    .Min number? -- Lowest number allowed in each field
+    .Max number? -- Highest number allowed in each field
+    .Step number? -- Rounds each field to a multiple of this
+    .DragSpeed number? -- Change per pixel when a field's title is dragged. Defaults to `Step`, or 0.05 without one.
+    .Active (boolean | State<boolean>)? -- Whether the fields can be changed. Defaults to `true`.
+]=]
+
+--[=[
+    Creates a row with a [NumberInput] for each part of a `Vector2`, `Vector3` or `NumberRange`. Other properties go to the outer `Frame`.
+
+    The fields come from the type that `Value` holds when the component is created, so don't switch types later. In a `NumberRange`, moving one end past the other brings the other along.
+
+    @param scope Scope
+    @param properties VectorInputProperties
+    @return Frame
+    @error "VectorInput needs a Vector2, Vector3 or NumberRange" -- `Value` holds any other type
+]=]
 return function(scope : any, properties : {[any] : any}) : Frame
     local Value = properties.Value or scope:Value(Vector3.zero)
     local Fields = FIELDS[typeof(Value:Get())]

@@ -14,6 +14,22 @@ local Padding = require(script.Parent.Padding)
 
 AssertStructure(Plugin, Seam)
 
+--[=[
+    Creates a panel with an outline, padding and a vertical list layout. It grows to fit its `[Seam.Children]`. Properties go to the `Frame`.
+
+    ```lua
+    Scope:Card({
+        [Seam.Children] = {
+            Scope:Text({Text = "Title"}),
+            Scope:TextButton({Text = "Button"}),
+        },
+    })
+    ```
+
+    @param scope Scope
+    @param properties {[any]: any}
+    @return Frame
+]=]
 return function(scope : any, properties : {[any] : any}) : Frame
     local Frame = scope:New("Frame", {
         Size = UDim2.fromScale(1, 0),

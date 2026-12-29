@@ -11,6 +11,20 @@ local Text = require(script.Parent.Text)
 
 AssertStructure(Plugin, Seam)
 
+--[=[
+    @interface CheckboxProperties
+    .Value Value<boolean>? -- Whether the box is checked. Defaults to a new value of `false`.
+    .Title (string | State<string>)? -- Text next to the box
+    .Active (boolean | State<boolean>)? -- Whether the box can be clicked. Defaults to `true`.
+]=]
+
+--[=[
+    Creates a checkbox with a title to its right. Other properties go to the outer `Frame`.
+
+    @param scope Scope
+    @param properties CheckboxProperties
+    @return Frame
+]=]
 return function(scope : any, properties : {[any] : any}) : Frame
     local IsChecked = properties.Value or scope:Value(false)
 

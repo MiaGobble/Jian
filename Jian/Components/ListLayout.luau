@@ -8,6 +8,13 @@ local Seam = if Plugin and Plugin:FindFirstChild("Seam", true) then require(Plug
 
 AssertStructure(Plugin, Seam)
 
+--[=[
+    Creates a vertical list layout that sorts by `LayoutOrder`, with 15 pixels between items. Properties go to the `UIListLayout`.
+
+    @param scope Scope
+    @param properties {[any]: any}
+    @return UIListLayout
+]=]
 return function(scope : any, properties : {[any] : any}) : UIListLayout
     local UIListLayout = scope:New("UIListLayout", {
         Padding = UDim.new(0, 15),

@@ -10,6 +10,13 @@ local ListLayout = require(script.Parent.ListLayout)
 
 AssertStructure(Plugin, Seam)
 
+--[=[
+    Creates a scrolling frame that fills its parent and lists its `[Seam.Children]` vertically. The canvas grows with its content. Properties go to the `ScrollingFrame`.
+
+    @param scope Scope
+    @param properties {[any]: any}
+    @return ScrollingFrame
+]=]
 return function(scope : any, properties : {[any] : any}) : ScrollingFrame
     local Frame = scope:New("ScrollingFrame", {
         BackgroundTransparency = 1,

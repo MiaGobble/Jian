@@ -25,6 +25,39 @@ end
 
 AssertStructure(Plugin, Seam)
 
+--[=[
+    @interface ConfirmDialogProperties
+    .IsOpen Value<boolean>? -- Whether the dialog is shown. Defaults to a new value of `false`.
+    .Title (string | State<string>)? -- Defaults to `"Are you sure?"`
+    .Text (string | State<string>)? -- Smaller text under the title
+    .ConfirmText (string | State<string>)? -- Defaults to `"Confirm"`
+    .CancelText (string | State<string>)? -- Defaults to `"Cancel"`
+    .OnConfirm (() -> ())? -- Called after the dialog closes from the confirm button
+    .OnCancel (() -> ())? -- Called after the dialog closes from the cancel button or a click outside
+]=]
+
+--[=[
+    Creates a dialog with a confirm and a cancel button. Parent it to the widget instead of a list, so it covers everything. Other properties go to the backdrop, which is a `TextButton`.
+
+    Set `IsOpen` to `true` to show the dialog. Either button closes it, and clicking outside of the dialog cancels.
+
+    ```lua
+    local IsConfirming = Scope:Value(false)
+
+    Scope:ConfirmDialog({
+        Parent = Widget,
+        IsOpen = IsConfirming,
+        Title = "Delete this preset?",
+        Text = "You can't undo this.",
+        ConfirmText = "Delete",
+        OnConfirm = DeletePreset,
+    })
+    ```
+
+    @param scope Scope
+    @param properties ConfirmDialogProperties
+    @return TextButton
+]=]
 return function(scope : any, properties : {[any] : any}) : TextButton
     local IsOpen = properties.IsOpen or scope:Value(false)
 

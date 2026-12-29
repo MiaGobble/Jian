@@ -14,6 +14,33 @@ local Text = require(script.Parent.Text)
 
 AssertStructure(Plugin, Seam)
 
+--[=[
+    @interface PropertyRowProperties
+    .Title (string | State<string>)? -- Text on the left
+    .TitleScale number? -- Part of the width the title takes, from 0 to 1. Defaults to 0.35.
+    .Active (boolean | State<boolean>)? -- The title is gray while this is `false`. Children have their own `Active`. Defaults to `true`.
+]=]
+
+--[=[
+    Creates a row with a title on the left and `[Seam.Children]` on the right, like in the Properties window. Other properties go to the outer `Frame`.
+
+    ```lua
+    Scope:PropertyRow({
+        Title = "Position",
+
+        [Seam.Children] = {
+            Scope:VectorInput({
+                Size = UDim2.fromScale(1, 1),
+                Value = Position,
+            }),
+        },
+    })
+    ```
+
+    @param scope Scope
+    @param properties PropertyRowProperties
+    @return Frame
+]=]
 return function(scope : any, properties : {[any] : any}) : Frame
     local TitleScale = properties.TitleScale or DEFAULT_TITLE_SCALE
 

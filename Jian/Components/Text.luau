@@ -9,6 +9,18 @@ local Seam = if Plugin and Plugin:FindFirstChild("Seam", true) then require(Plug
 
 AssertStructure(Plugin, Seam)
 
+--[=[
+    @interface TextProperties
+    .Active (boolean | State<boolean>)? -- Text is gray while this is `false`. Defaults to `true`.
+]=]
+
+--[=[
+    Creates a text label that grows taller to fit its text. Other properties go to the `TextLabel`.
+
+    @param scope Scope
+    @param properties TextProperties
+    @return TextLabel
+]=]
 return function(scope : any, properties : {[any] : any}) : TextLabel
     local IsActive = if properties.Active == nil then true else properties.Active
 

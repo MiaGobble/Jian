@@ -80,7 +80,27 @@ end
 
 AssertStructure(Plugin, Seam)
 
--- Returns nothing, because the label only exists while the target is hovered
+--[=[
+    @interface TooltipProperties
+    .Target GuiObject -- Object to hover
+    .Text string | State<string> -- Text of the label
+]=]
+
+--[=[
+    Shows a label near `Target` after it has been hovered for 0.4 seconds. Other properties, such as `Text`, go to the label's [Text].
+
+    It returns nothing, because the label only exists while the target is hovered. [IconButton] has a `Tooltip` property that does this for you.
+
+    ```lua
+    Scope:Tooltip({
+        Target = Button,
+        Text = "Saves the preset",
+    })
+    ```
+
+    @param scope Scope
+    @param properties TooltipProperties
+]=]
 return function(scope : any, properties : {[any] : any})
     local Target = properties.Target
     local HoverScope = nil
