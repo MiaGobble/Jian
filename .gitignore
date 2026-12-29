@@ -7,4 +7,9 @@
 
 sourcemap.json
 Packages
-/wally.lock
+wally.lock
+
+# Pesde
+roblox_packages
+pesde.lock
+package.tar.gz
