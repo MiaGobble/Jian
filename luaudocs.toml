@@ -27,7 +27,7 @@ url = "https://github.com/MiaGobble/Jian"
 
 [docs]
 # dir = ".luaudocs"
-# url = "https://docs.example.com"
+url = "https://jian.igottic.com"
 # changelog = true
 # includeReadme = true
 # llms = false

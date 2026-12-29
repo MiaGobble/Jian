@@ -1,8 +1,5 @@
-# Builds the docs and deploys them to GitHub Pages on every push to the branch
-# below (your repository's default branch when this file was scaffolded).
-# Set the repository's Pages source to "GitHub Actions" and this workflow runs
-# as-is: Node is the only tool to install, and configure-pages reports the base
-# URL so project-pages paths and custom domains resolve without a [docs] url.
+# Builds the docs and deploys them to https://jian.igottic.com on every push to main.
+# The domain is set in the repository's Pages settings, and as the [docs] url in luaudocs.toml.
 name: Docs
 on:
   push:
@@ -38,12 +35,9 @@ jobs:
             ~/.cache/luaudocs
             .luaudocs/node_modules
           key: ${{ runner.os }}-luaudocs-${{ steps.luaudocs.outputs.version }}
-      - id: pages
-        uses: actions/configure-pages@v6
       - env:
           LUAUDOCS_VERSION: ${{ vars.LUAUDOCS_VERSION }}
-          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
-        run: npx --yes "luaudocs@${LUAUDOCS_VERSION:-latest}" build --url "$PAGES_BASE_URL"
+        run: npx --yes "luaudocs@${LUAUDOCS_VERSION:-latest}" build
       - uses: actions/upload-pages-artifact@v5
         with: { path: ".luaudocs/.vitepress/dist" }
       - id: deployment
