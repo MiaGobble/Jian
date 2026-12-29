@@ -13,7 +13,7 @@ AssertStructure(Plugin, Seam)
 
 return function(scope : any, properties : {[any] : any}) : Frame
     local IsActive = if properties.Active == nil then true else properties.Active
-    local IsOpen = scope:Value(false)
+    local IsOpen = scope:Value(properties.DefaultOpen == true)
 
     local ChildrenFrame = scope:New("Frame", {
         LayoutOrder = 2,
@@ -92,5 +92,5 @@ return function(scope : any, properties : {[any] : any}) : Frame
         end)
     end
 
-    return Seam.New(ParentFrame, Seam.Strip(properties, {"Text", "Active", Seam.Children}))
+    return Seam.New(ParentFrame, Seam.Strip(properties, {"Text", "Active", "DefaultOpen", Seam.Children}))
 end
