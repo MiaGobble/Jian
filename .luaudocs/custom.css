@@ -112,3 +112,36 @@ html:not(.dark) :is(.shiki, .shiki-inline) span,
 html:not(.dark) .vp-doc div[class*="language-"] a.sig-link {
 	color: var(--shiki-dark, inherit);
 }
+
+:root {
+	--vp-nav-logo-height: 32px;
+}
+
+/* Shows the whole thumbnail, instead of a small image on a badge */
+.VPHero.VPHero {
+	.image {
+		display: flex;
+		align-items: center;
+		margin: 0 0 32px;
+	}
+
+	.image-container {
+		width: min(100%, 480px);
+		height: auto;
+		transform: none;
+	}
+
+	.image-bg {
+		display: none;
+	}
+
+	.image-src {
+		position: static;
+		width: 100%;
+		max-width: none;
+		height: auto;
+		max-height: none;
+		padding: 0;
+		transform: none;
+	}
+}

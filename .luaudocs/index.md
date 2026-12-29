@@ -2,8 +2,11 @@
 layout: home
 
 hero:
-  name: "Jian 简"
-  tagline: "Documentation"
+  name: "jiǎn"
+  tagline: "简: Simple, uncomplicated."
+  image:
+    src: /og.png
+    alt: The Jian logo and name
   actions:
     - theme: brand
       text: Get Started
@@ -12,19 +15,21 @@ hero:
       text: API Reference
       link: /api/
 
-# Replace these starter cards with highlights from your own library.
-# All home-page options: https://vitepress.dev/reference/default-theme-home-page
 features:
-  - title: Getting Started
-    details: Install 简测试插件, follow the quick start, and learn the core concepts.
-    link: /guide/getting-started
-    linkText: Read the guide
-  - title: API Reference
-    details: Explore every public module, function, and type with linked Luau signatures.
+  - title: Looks like Studio
+    details: 35 dark components for plugin widgets, from buttons and text boxes to tabs, tooltips and dialogs.
     link: /api/
-    linkText: Browse the API
-  - title: Quick Search
-    details: Search across every guide and API symbol. Press / anywhere to jump right in.
-  - title: Agent-Friendly Docs
-    details: Published with llms.txt and llms-full.txt so AI coding assistants can read these docs too.
+    linkText: See every component
+  - title: Made with Seam
+    details: Give a slider or checkbox a Seam value. Dragging or clicking updates it, and setting it updates the UI.
+    link: /api/Jian
+    linkText: See how to use it
+  - title: Color and curve editors
+    details: Edit a Color3, ColorSequence or NumberSequence in your own widget, with draggable points and Bezier handles.
+    link: /api/CurveEditor
+    linkText: See the curve editor
+  - title: Rows for properties
+    details: Build a Properties window of your own, with inputs for numbers, vectors, ranges and instances.
+    link: /api/PropertyRow
+    linkText: See property rows
 ---
