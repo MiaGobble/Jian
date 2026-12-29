@@ -1,0 +1,39 @@
+# Creates a GitHub release when the version in pesde.toml changes on main.
+# Run it by hand from the Actions tab to release the current version.
+name: Release
+on:
+  push:
+    branches: [main]
+    paths: [pesde.toml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      # Tags drop the trailing zero, so 0.2.0 becomes v0.2. No tag is set when that release already exists.
+      - id: version
+        run: |
+          version="$(sed -n 's/^version = "\(.*\)"$/\1/p' pesde.toml)"
+          test -n "$version"
+          tag="v${version%.0}"
+          if gh release view "$tag" > /dev/null 2>&1; then
+            echo "$tag is already released"
+          else
+            echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.version.outputs.tag
+        uses: CompeyDev/setup-rokit@v0.2.1
+      - if: steps.version.outputs.tag
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          echo '{"name": "Jian", "tree": {"$path": "Jian"}}' > release.project.json
+          rojo build release.project.json --output Jian.rbxm
+          gh release create "$TAG" Jian.rbxm --title "$TAG" --target "$GITHUB_SHA" --generate-notes
